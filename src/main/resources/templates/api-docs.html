@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${doc.title}">API Docs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+<div class="container">
+    <h1 th:text="${doc.title}"></h1>
+    <p th:text="${doc.description}"></p>
+    <p>
+        <strong>Version:</strong> <span th:text="${doc.version}"></span><br/>
+        <strong>Contact:</strong> <span th:text="${doc.contact}"></span>
+    </p>
+
+    <div th:each="controller : ${doc.controllers}" class="card mb-3">
+        <div class="card-header" th:text="${controller.name}"></div>
+        <div class="card-body" th:each="ep : ${controller.endpoints}">
+            <div class="mb-2">
+                <span class="badge bg-secondary me-2" th:text="${ep.httpMethod}"></span>
+                <strong th:text="${#strings.arrayJoin(ep.paths, ', ')}"></strong>
+                <div th:if="${ep.description}" th:text="${ep.description}"></div>
+                <div><small>Return: <span th:text="${ep.returnType}"></span></small></div>
+                <ul th:if="${!ep.parameters.isEmpty()}">
+                    <li th:each="p : ${ep.parameters}"
+                        th:text="${p.name + ' — ' + p.in + '(' + p.type + ')' + (p.required ? ' (required)' : '')}"></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
